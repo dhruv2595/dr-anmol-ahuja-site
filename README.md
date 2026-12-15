@@ -1,4 +1,6 @@
 # Dr. Anmol Ahuja — Laparoscopic, Bariatric & Colorectal Surgeon
+Live site: https://dhruv2595.github.io/dr-anmol-ahuja-site/
+
 
 Website rebuild for a Delhi/Noida/Roorkee surgical practice. Next.js 16 (App
 Router) + TypeScript + Tailwind v4, styled to a clinical-calm design system
