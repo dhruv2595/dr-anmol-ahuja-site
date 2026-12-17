@@ -444,3 +444,29 @@ main > :nth-child(10) { z-index: 11; } main > :nth-child(11) { z-index: 10; }
 .ic-soft { color: var(--primary-container); }
 .ic-peach { color: #FFBE9F; }
 @media (prefers-reduced-motion: reduce) { .keyhole-bg { transform: none; } }
+
+/* ---------- WhatsApp floater (bottom left) ---------- */
+.wa-float {
+    position: fixed; z-index: 70; left: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem);
+    display: inline-flex; align-items: center; gap: 0;
+    height: 3.75rem; min-width: 3.75rem; padding: 0 1.05rem;
+    border-radius: var(--pill); background: #25D366; color: var(--white); text-decoration: none;
+    box-shadow: 0 14px 30px -12px rgb(18 140 70 / .55);
+    transform: translateY(140%); opacity: 0;
+    transition: transform .6s var(--ease), opacity .4s, gap .35s var(--ease), background-color .25s;
+}
+.wa-float.is-shown { transform: none; opacity: 1; }
+.wa-float .ic { width: 1.7rem; height: 1.7rem; flex: none; }
+/* label slides out on hover / keyboard focus */
+.wa-float-label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: 1rem; transition: max-width .45s var(--ease); }
+.wa-float:hover, .wa-float:focus-visible { gap: .6rem; background: #1EBE5A; }
+.wa-float:hover .wa-float-label, .wa-float:focus-visible .wa-float-label { max-width: 9rem; }
+/* soft pulse ring to draw the eye, a few times only */
+.wa-float::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 0 rgb(37 211 102 / .5);
+    animation: wa-pulse 2.4s ease-out 1s 4;
+}
+@keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .5); } 100% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transform: none; opacity: 1; } .wa-float::before { animation: none; } }
+html:not(.js) .wa-float { transform: none; opacity: 1; }

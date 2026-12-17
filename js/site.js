@@ -202,6 +202,14 @@
         }
     });
 
+    /* ----- WhatsApp floater: slides in once the hero is behind you ----- */
+    const wa = document.querySelector('.wa-float');
+    if (wa) {
+        const hero = document.querySelector('.hero');
+        if (reduce || !hero || !('IntersectionObserver' in window)) wa.classList.add('is-shown');
+        else new IntersectionObserver(([en]) => wa.classList.toggle('is-shown', !en.isIntersecting), { threshold: 0.35 }).observe(hero);
+    }
+
     /* ----- Reveal on scroll, staggered within a group ----- */
     const revealEls = [...document.querySelectorAll('[data-reveal], .split')];
     if (reduce || !('IntersectionObserver' in window)) {
