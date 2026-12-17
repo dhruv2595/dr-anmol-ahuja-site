@@ -266,21 +266,13 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
 .faq-list details[open] summary .ic { transform: rotate(45deg); background: var(--pop); color: var(--deep); }
 .faq-list details p { padding: 0 4rem 1.25rem 0; max-width: 56ch; font-size: 1.075rem; color: var(--on-surface-variant); }
 
-/* ---------- 10. CTA: flat pink with a chat panel ---------- */
+/* ---------- 10. CTA: flat pink, centred ---------- */
 .cta { background: var(--primary-container); color: var(--deep); padding-block: clamp(4.5rem, 9vw, 8rem); }
-.cta-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-.cta h2 { font-size: clamp(2.6rem, 1.2rem + 4.5vw, 5.5rem); max-width: 11ch; }
+.cta-inner { display: flex; justify-content: center; text-align: center; }
+.cta-copy { display: flex; flex-direction: column; align-items: center; }
+.cta .actions { justify-content: center; }
+.cta h2 { font-size: clamp(2.6rem, 1.2rem + 4.5vw, 5.5rem); max-width: 14ch; }
 .cta-copy p { margin: 1.5rem 0 2.25rem; font-size: 1.2rem; color: var(--on-primary-container); max-width: 34rem; }
-.chat { justify-self: end; width: 100%; max-width: 30rem; padding: 1rem; border-radius: 1.25rem; background: var(--white); }
-.chat-body { display: flex; flex-direction: column; justify-content: flex-end; min-height: 13rem; padding: 1.25rem .75rem; border-radius: .75rem; background: #FCF2F5; }
-.bubble { align-self: flex-end; max-width: 85%; padding: 1rem 1.25rem; border-radius: 1.1rem 1.1rem .3rem 1.1rem; background: var(--pop); color: var(--deep); }
-.bubble p { font-weight: 600; font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); line-height: 1.35; letter-spacing: -.01em; }
-.chat-bar { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; padding: .4rem .4rem .4rem 1.25rem; border: 1px solid var(--line); border-radius: var(--pill); text-decoration: none; transition: border-color .25s; }
-.chat-bar:hover { border-color: var(--pop); }
-.chat-field { flex: 1; font-size: 1.05rem; color: var(--on-surface-variant); }
-.chat-send { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: var(--pill); background: var(--deep); color: var(--white); transition: background-color .25s, color .25s; }
-.chat-send .ic { width: 1.3rem; height: 1.3rem; }
-.chat-bar:hover .chat-send { background: var(--pop); color: var(--deep); }
 
 /* ---------- Footer ---------- */
 .site-footer { overflow: hidden; background: var(--deep); color: rgb(255 255 255 / .7); font-size: .95rem; }
@@ -352,7 +344,6 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
     .nav-links a { padding: .9rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
     .nav-links a::after { display: none; }
     .visit-inner, .cta-inner, .recover { grid-template-columns: 1fr; }
-    .chat { justify-self: stretch; max-width: none; }
     .recover-photo { aspect-ratio: 4 / 3; }
     .location-grid { grid-template-columns: 1fr; }
     .contact-row,     .contact-row a + a,         .contact-row a { padding-inline: 0; }
