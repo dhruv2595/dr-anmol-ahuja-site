@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/tokens.css?v=26">
-    <link rel="stylesheet" href="css/style.css?v=26">
+    <link rel="stylesheet" href="css/tokens.css?v=28">
+    <link rel="stylesheet" href="css/style.css?v=28">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="js/site.js?v=26" defer></script>
+    <script src="js/site.js?v=28" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,8 +120,15 @@
             <div class="section-head section-head-center" data-reveal>
                 <h2>Is this happening to you?</h2>
                 <p>Many people feel shy about these problems. You don't need to. Find the one that sounds like you.</p>
+                <div class="head-cta">
+                    <a class="button button-pop" href="contact.php#appointments"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a check-up</a>
+                    <span>Only a doctor can tell for sure. A short check-up gives you the answer.</span>
+                </div>
             </div>
-            <div class="symptom-grid">
+        </div>
+        <div class="rail" data-rail>
+            <button class="rail-btn rail-prev" type="button" aria-label="Show previous problems" disabled><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="rail-track" tabindex="0" role="region" aria-label="Common problems">
                 <a class="symptom" href="piles-fissure-fistula.php" data-reveal>
                     <svg class="ic symptom-ic ic-pop" aria-hidden="true"><use href="#i-piles"/></svg>
                     <div class="symptom-text">
@@ -165,11 +172,7 @@
                     </div>
                 </div>
             </div>
-            <div class="symptom-foot" data-reveal>
-                <p>Only a doctor can tell for sure. A short check-up gives you the answer.</p>
-                <a class="button button-pop" href="contact.php#appointments"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a check-up</a>
-            </div>
-
+            <button class="rail-btn rail-next" type="button" aria-label="Show more problems"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
     </section>
 
@@ -236,16 +239,6 @@
     </section>
 
     <!-- 7. Getting better -->
-    <section class="recover" aria-labelledby="recover-title">
-        <div class="recover-photo">
-            <img src="assets/recovery.webp" alt="An older woman walks on a rooftop with her son, smiling" width="1800" height="1344" loading="lazy">
-        </div>
-        <div class="recover-copy" data-reveal>
-            <svg class="ic ic-pop" aria-hidden="true"><use href="#i-heart"/></svg>
-            <h2 id="recover-title">Getting back to normal life</h2>
-            <p>Before you go home, ask Dr. Ahuja when you can walk, eat normally, drive and go back to work. Tell him what your job involves, like lifting heavy things. He will guide you.</p>
-        </div>
-    </section>
 
     <!-- 8. Where to meet -->
     <section id="locations" class="section locations" aria-labelledby="locations-title">

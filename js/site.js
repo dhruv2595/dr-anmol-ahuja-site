@@ -86,7 +86,6 @@
     const root = document.documentElement;
     const heroInner = document.querySelector('.hero-inner');
     const skewEl = document.querySelector('[data-skew]');
-    const grid = document.querySelector('.symptom-grid');
     let lastY = window.scrollY, skewTimer;
     const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
     const onScroll = () => {
@@ -115,12 +114,6 @@
             skewTimer = setTimeout(() => skewEl.style.setProperty('--skew', '0deg'), 120);
         }
         lastY = window.scrollY;
-        /* card columns drift */
-        if (grid) {
-            const r = grid.getBoundingClientRect();
-            const c = (r.top + r.height / 2 - vh / 2) / vh;
-            grid.style.setProperty('--lag', (Math.min(Math.max(c, -1), 1) * 36).toFixed(1) + 'px');
-        }
         /* U joins: the bowl deepens as a section's bottom edge rises up the screen */
         bends.forEach((el) => {
             const b = el.getBoundingClientRect().bottom;
@@ -152,6 +145,23 @@
         }, { passive: true });
         onScroll();
     }
+
+    /* ----- Symptoms row: edge buttons scroll by a page of cards ----- */
+    document.querySelectorAll('[data-rail]').forEach((rail) => {
+        const track = rail.querySelector('.rail-track');
+        const prev = rail.querySelector('.rail-prev');
+        const next = rail.querySelector('.rail-next');
+        const sync = () => {
+            prev.disabled = track.scrollLeft <= 4;
+            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        };
+        const page = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+        prev.addEventListener('click', () => page(-1));
+        next.addEventListener('click', () => page(1));
+        track.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        sync();
+    });
 
     /* ----- Reveal on scroll, staggered within a group ----- */
     const revealEls = [...document.querySelectorAll('[data-reveal], .split')];
