@@ -84,8 +84,6 @@
     const floater = document.querySelector('[data-float]');
     const root = document.documentElement;
     const heroInner = document.querySelector('.hero-inner');
-    const skewEl = document.querySelector('[data-skew]');
-    let lastY = window.scrollY, skewTimer;
     const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
     const onScroll = () => {
         const vh = window.innerHeight;
@@ -106,14 +104,6 @@
             heroInner.style.setProperty('--hero-s', (1 - h * 0.06).toFixed(3));
             heroInner.style.setProperty('--hero-o', (1 - h * 0.85).toFixed(3));
         }
-        /* marquee leans with scroll speed, then settles */
-        if (skewEl) {
-            const v = window.scrollY - lastY;
-            skewEl.style.setProperty('--skew', Math.max(Math.min(v * -0.25, 8), -8).toFixed(2) + 'deg');
-            clearTimeout(skewTimer);
-            skewTimer = setTimeout(() => skewEl.style.setProperty('--skew', '0deg'), 120);
-        }
-        lastY = window.scrollY;
         /* U joins: the bowl deepens as a section's bottom edge rises up the screen */
         bends.forEach((el) => {
             const b = el.getBoundingClientRect().bottom;

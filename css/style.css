@@ -142,12 +142,6 @@ html:not(.js) .chip-item + .chip-item { display: none; }
 .hero .actions { justify-content: center; }
 
 /* ---------- Marquee ---------- */
-.marquee { overflow: hidden; background: var(--on-primary-container); color: var(--primary-container); padding-block: 1.25rem; }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee span { display: inline-flex; align-items: center; gap: .75rem; padding-right: 3rem; font-weight: 700; font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); letter-spacing: -.035em; white-space: nowrap; }
-.marquee .ic { color: var(--pop); width: 1em; height: 1em; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- 2. Symptoms (white) ---------- */
 .symptom {
@@ -280,7 +274,7 @@ html:not(.js) .chip-item + .chip-item { display: none; }
     filter: blur(46px);
     animation: drift 18s ease-in-out infinite alternate;
 }
-.hero.fx::after { opacity: .05; }
+.hero.fx::after { opacity: .05; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
 .hero .chip:nth-of-type(1) { background: var(--primary-container); }
 .hero .chip:nth-of-type(2) { background: var(--tertiary-container); }
 .hero .chip:nth-of-type(3) { background: var(--surface-container-high); }
@@ -379,12 +373,9 @@ main > :nth-child(10) { z-index: 11; } main > :nth-child(11) { z-index: 10; }
 .progress { position: fixed; z-index: 60; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--pop), #FFBE9F); transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); pointer-events: none; }
 /* hero eases back as you leave it */
 .hero-inner { translate: 0 var(--hero-y, 0px); scale: var(--hero-s, 1); opacity: var(--hero-o, 1); transform-origin: 50% 0; will-change: translate, opacity; }
-/* marquee leans with scroll speed */
-.marquee-track { skew: var(--skew, 0deg) 0deg; transition: skew .4s var(--ease); }
 /* staggered card columns drift at different speeds */
 @media (prefers-reduced-motion: reduce) {
     .hero-inner { translate: none; scale: none; opacity: 1; }
-    .marquee-track { skew: none; }
 }
 
 /* ---------- Symptoms: Netflix-style row ---------- */
