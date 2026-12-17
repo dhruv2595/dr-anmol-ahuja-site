@@ -29,6 +29,31 @@
         if (i > 0) last.textContent = txt.slice(0, i) + '\u00A0' + txt.slice(i + 1) + last.textContent.slice(txt.length);
     });
 
+    /* ----- Headings: wrap each word so it can rise into place ----- */
+    if (!reduce) {
+        document.querySelectorAll('main h2').forEach((h) => {
+            let i = 0;
+            const walk = (node) => {
+                [...node.childNodes].forEach((n) => {
+                    if (n.nodeType === 3) {
+                        const frag = document.createDocumentFragment();
+                        n.textContent.split(/( +)/).forEach((part) => {
+                            if (!part) return;
+                            if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                            const w = document.createElement('span'); w.className = 'w';
+                            const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+                            w.appendChild(inner); frag.appendChild(w);
+                        });
+                        n.replaceWith(frag);
+                    } else if (n.nodeType === 1) walk(n);
+                });
+            };
+            walk(h);
+            h.classList.add('split');
+            h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+        });
+    }
+
     /* ----- Hero: keyword chips that change, one at a time ----- */
     const chips = [...document.querySelectorAll('[data-chip]')].map((el) => ({ el, items: [...el.querySelectorAll('.chip-item')], i: 0 }));
     const setChip = (chip, next) => {
@@ -55,13 +80,71 @@
 
     /* ----- Photo: opens up and drifts on scroll ----- */
     const photo = document.querySelector('[data-grow]');
+    const rise = document.querySelector('[data-rise]');
+    const bends = [...document.querySelectorAll('.u')];
+    const floater = document.querySelector('[data-float]');
+    const root = document.documentElement;
+    const heroInner = document.querySelector('.hero-inner');
+    const skewEl = document.querySelector('[data-skew]');
+    const grid = document.querySelector('.symptom-grid');
+    let lastY = window.scrollY, skewTimer;
+    const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
     const onScroll = () => {
-        if (!photo) return;
         const vh = window.innerHeight;
-        const r = photo.getBoundingClientRect();
-        const p = Math.min(Math.max((vh - r.top) / (vh * 0.9), 0), 1);
-        photo.style.setProperty('--inset', ((1 - p) * 8).toFixed(2) + '%');
-        photo.style.setProperty('--shift', (-p * 10).toFixed(2) + '%');
+        if (photo) {
+            const r = photo.getBoundingClientRect();
+            const p = clamp01((vh - r.top) / (vh * 0.9));
+            photo.style.setProperty('--inset', ((1 - p) * 8).toFixed(2) + '%');
+            photo.style.setProperty('--shift', (-p * 10).toFixed(2) + '%');
+        }
+        /* reading progress */
+        const max = root.scrollHeight - vh;
+        root.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+        /* hero eases back and fades as it leaves */
+        if (heroInner) {
+            const h = clamp01(window.scrollY / (vh * 0.8));
+            heroInner.style.setProperty('--hero-y', (h * 90).toFixed(1) + 'px');
+            heroInner.style.setProperty('--hero-s', (1 - h * 0.06).toFixed(3));
+            heroInner.style.setProperty('--hero-o', (1 - h * 0.85).toFixed(3));
+        }
+        /* marquee leans with scroll speed, then settles */
+        if (skewEl) {
+            const v = window.scrollY - lastY;
+            skewEl.style.setProperty('--skew', Math.max(Math.min(v * -0.25, 8), -8).toFixed(2) + 'deg');
+            clearTimeout(skewTimer);
+            skewTimer = setTimeout(() => skewEl.style.setProperty('--skew', '0deg'), 120);
+        }
+        lastY = window.scrollY;
+        /* card columns drift */
+        if (grid) {
+            const r = grid.getBoundingClientRect();
+            const c = (r.top + r.height / 2 - vh / 2) / vh;
+            grid.style.setProperty('--lag', (Math.min(Math.max(c, -1), 1) * 36).toFixed(1) + 'px');
+        }
+        /* U joins: the bowl deepens as a section's bottom edge rises up the screen */
+        bends.forEach((el) => {
+            const b = el.getBoundingClientRect().bottom;
+            el.style.setProperty('--bend', (0.35 + 0.65 * clamp01((vh - b) / (vh * 0.5))).toFixed(3));
+        });
+        /* Doctor cut-out floats up a little slower than the page */
+        if (floater) {
+            const r = floater.getBoundingClientRect();
+            const centre = (r.top + r.height / 2 - vh / 2) / vh;
+            floater.style.setProperty('--float', (Math.min(Math.max(centre, -1), 1) * 40).toFixed(1) + 'px');
+        }
+        /* Visit photo: rises in from below and opens out to full width, image drifts slower than the page */
+        if (rise) {
+            const r = rise.getBoundingClientRect();
+            const enter = clamp01((vh - r.top) / (vh * 0.85));
+            const eased = 1 - Math.pow(1 - enter, 3);
+            rise.style.setProperty('--rise', ((1 - eased) * 140).toFixed(1) + 'px');
+            rise.style.setProperty('--clip', ((1 - eased) * 5).toFixed(2) + '%');
+            rise.style.setProperty('--frame-r', ((1 - eased) * 40).toFixed(1) + 'px');
+            const centre = (r.top + r.height / 2 - vh / 2) / vh;
+            const drift = Math.min(Math.max(centre, -1), 1);
+            rise.style.setProperty('--para', (drift * 9).toFixed(2) + '%');
+            rise.style.setProperty('--zoom', (1 + (1 - eased) * 0.08).toFixed(3));
+        }
     };
     if (!reduce) {
         let ticking = false;
@@ -72,7 +155,7 @@
     }
 
     /* ----- Reveal on scroll, staggered within a group ----- */
-    const revealEls = [...document.querySelectorAll('[data-reveal]')];
+    const revealEls = [...document.querySelectorAll('[data-reveal], .split')];
     if (reduce || !('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('in'));
     } else {

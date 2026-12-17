@@ -9,13 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/tokens.css?v=17">
-    <link rel="stylesheet" href="css/style.css?v=17">
+    <link rel="stylesheet" href="css/tokens.css?v=25">
+    <link rel="stylesheet" href="css/style.css?v=25">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="js/site.js?v=17" defer></script>
+    <script src="js/site.js?v=25" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <!-- Flat geometric icon set: solid shapes built from circles, half-circles and blocks, with knocked-out holes. 48px grid, fill = currentColor -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,6 +34,7 @@
         <symbol id="i-screen" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M3 4h42v30H3Zm21 7a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/><path d="M16 38h16v7H16Z"/></symbol>
         <symbol id="i-calendar" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M4 11h40v34H4Zm7 12v7h7v-7Zm11.5 0v7h7v-7Zm11 0v7H37v-7Z"/><path d="M11 2h8v6h-8ZM29 2h8v6h-8Z"/></symbol>
         <symbol id="i-chat" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M4 5h40v29H23L12 44V34H4Zm11 11.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 0a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 0a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></symbol>
+        <symbol id="i-checkup" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 45S3 32.5 3 17.5A11 11 0 0 1 24 12a11 11 0 0 1 21 5.5C45 32.5 24 45 24 45ZM11 20.5H16.2L20.1 12.3L24.1 24.9L27.5 15.3L30.9 20.5H37V23.5H29.9L27.5 18.5L24.1 28.1L20.1 15.5L17.2 23.5H11Z"/></symbol>
         <symbol id="i-steth" viewBox="0 0 48 48"><path d="M4 2h8v15a6 6 0 0 0 12 0V2h8v15a14 14 0 0 1-28 0Z"/><path d="M14 33h8v2a7 7 0 0 0 14 0v-5h8v5a15 15 0 0 1-30 0Z"/><path fill-rule="evenodd" d="M40 9a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></symbol>
         <symbol id="i-plan" viewBox="0 0 48 48"><path d="M15 2h18v8H15Z"/><path fill-rule="evenodd" d="M6 13h36v33H6Zm8 14.5L19 23l5 5 9.5-9.5 4.5 4.5-14 14Z"/></symbol>
         <symbol id="i-award" viewBox="0 0 48 48"><path d="M12.5 28 8 46l8-3.5 5 5.5 4-16ZM35.5 28 40 46l-8-3.5-5 5.5-4-16Z"/><path fill-rule="evenodd" d="M24 2a15 15 0 1 1 0 30 15 15 0 0 1 0-30Zm0 8a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></symbol>
@@ -100,7 +102,7 @@
 
     <!-- Marquee -->
     <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
+        <div class="marquee-track" data-skew>
             <span><svg class="ic"><use href="#i-piles"/></svg>Piles</span>
             <span><svg class="ic"><use href="#i-fissure"/></svg>Fissure</span>
             <span><svg class="ic"><use href="#i-fistula"/></svg>Fistula</span>
@@ -113,7 +115,7 @@
     </div>
 
     <!-- 2. Symptoms -->
-    <section id="problems" class="section symptoms">
+    <section id="problems" class="section symptoms u">
         <div class="wrap">
             <div class="section-head section-head-center" data-reveal>
                 <h2>Is this happening to you?</h2>
@@ -172,7 +174,7 @@
     </section>
 
     <!-- 4. Keyhole and robotic surgery -->
-    <section class="section keyhole" aria-labelledby="keyhole-title">
+    <section class="section keyhole u" aria-labelledby="keyhole-title">
         <div class="wrap">
             <div class="section-head" data-reveal>
                 <h2 id="keyhole-title">Small cuts, not one big cut</h2>
@@ -193,7 +195,8 @@
     <section id="doctor" class="section doctor" aria-labelledby="doctor-title">
         <div class="wrap doctor-grid">
             <figure class="doctor-photo" data-reveal>
-                <img src="assets/dr-anmol-portrait.webp" alt="Dr. Anmol Ahuja" width="355" height="473" loading="lazy">
+                <span class="doctor-glow" aria-hidden="true"></span>
+                <img src="assets/dr-anmol-cutout.webp" alt="Dr. Anmol Ahuja in surgical scrubs" width="980" height="1368" loading="lazy" data-float>
             </figure>
             <div class="doctor-info" data-reveal>
                 <h2 id="doctor-title">Meet <span class="accent">Dr. Anmol Ahuja</span></h2>
@@ -212,27 +215,28 @@
     </section>
 
     <!-- 6. Your visit -->
-    <section id="visit" class="section visit" aria-labelledby="visit-title">
-        <div class="wrap">
-            <div class="section-head" data-reveal>
-                <h2 id="visit-title">What happens when you visit</h2>
-            </div>
-            <div class="visit-inner">
-                <figure class="visit-photo" data-reveal>
-                    <img src="assets/consult.webp" alt="A husband and wife talk with a doctor across a desk" width="1800" height="1344" loading="lazy">
-                </figure>
-                <ol class="steps">
-                    <li data-reveal><svg class="ic ic-pop" aria-hidden="true"><use href="#i-calendar"/></svg><div><h3>1. Book a time</h3><p>Call, WhatsApp or send a request. Tell us your problem and where you want to go.</p></div></li>
-                    <li data-reveal><svg class="ic ic-plum" aria-hidden="true"><use href="#i-chat"/></svg><div><h3>2. Talk to the doctor</h3><p>Tell Dr. Ahuja what you feel. Your talk is private. You can bring a family member.</p></div></li>
-                    <li data-reveal><svg class="ic ic-rose" aria-hidden="true"><use href="#i-steth"/></svg><div><h3>3. Get checked</h3><p>The doctor may examine you. He will tell you if you need any tests or scans.</p></div></li>
-                    <li data-reveal><svg class="ic ic-berry" aria-hidden="true"><use href="#i-plan"/></svg><div><h3>4. Choose your treatment</h3><p>He explains your choices in simple words. You decide.</p></div></li>
-                </ol>
+    <section id="visit" class="visit u" aria-labelledby="visit-title">
+        <div class="visit-frame" data-rise>
+            <img class="visit-bg" src="assets/consult.webp" alt="A husband and wife talk with a doctor across a desk" width="1800" height="1344" loading="lazy">
+            <div class="visit-overlay">
+                <div class="wrap visit-top">
+                    <h2 id="visit-title">What happens when you visit</h2>
+                    <p>From your first call to choosing your treatment, this is what to expect.</p>
+                </div>
+                <div class="wrap">
+                    <ol class="visit-steps visit-panel">
+                            <li><svg class="ic ic-pop" aria-hidden="true"><use href="#i-calendar"/></svg><span class="visit-num">01</span><h3>Book a time</h3><p>Call, WhatsApp or send a request. Tell us your problem and where you want to go.</p></li>
+                            <li><svg class="ic ic-plum" aria-hidden="true"><use href="#i-chat"/></svg><span class="visit-num">02</span><h3>Talk to the doctor</h3><p>Tell Dr. Ahuja what you feel. Your talk is private. You can bring a family member.</p></li>
+                            <li><svg class="ic ic-rose" aria-hidden="true"><use href="#i-checkup"/></svg><span class="visit-num">03</span><h3>Get checked</h3><p>The doctor may examine you. He will tell you if you need any tests or scans.</p></li>
+                            <li><svg class="ic ic-berry" aria-hidden="true"><use href="#i-plan"/></svg><span class="visit-num">04</span><h3>Choose your treatment</h3><p>He explains your choices in simple words. You decide.</p></li>
+                    </ol>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- 7. Getting better -->
-    <section class="recover" aria-labelledby="recover-title">
+    <section class="recover u" aria-labelledby="recover-title">
         <div class="recover-photo">
             <img src="assets/recovery.webp" alt="An older woman walks on a rooftop with her son, smiling" width="1800" height="1344" loading="lazy">
         </div>
@@ -279,7 +283,7 @@
     </section>
 
     <!-- 9. Questions -->
-    <section id="faqs" class="section faq" aria-labelledby="faq-title">
+    <section id="faqs" class="section faq u" aria-labelledby="faq-title">
         <div class="wrap faq-inner">
             <h2 id="faq-title" data-reveal>Questions people ask</h2>
             <div class="faq-list" data-reveal>
@@ -293,7 +297,7 @@
     </section>
 
     <!-- 10. Final call to action -->
-    <section class="cta" aria-labelledby="cta-title">
+    <section class="cta u" aria-labelledby="cta-title">
         <div class="wrap cta-inner">
             <div class="cta-copy" data-reveal>
                 <h2 id="cta-title">Not sure what to do? Just ask.</h2>
