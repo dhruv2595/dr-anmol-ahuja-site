@@ -134,17 +134,36 @@
         onScroll();
     }
 
-    /* ----- Symptoms row: centre card is big; buttons move one card ----- */
+    /* ----- Symptoms row: endless loop, centre card is big, buttons move one card, autoplay ----- */
     document.querySelectorAll('[data-rail]').forEach((rail) => {
         const track = rail.querySelector('.rail-track');
+        const originals = [...track.children];
+        const n = originals.length;
+        /* a copy of the set on each side lets the row wrap around without a visible jump */
+        const copy = () => originals.map((c) => {
+            const k = c.cloneNode(true);
+            k.removeAttribute('data-reveal');
+            k.setAttribute('aria-hidden', 'true');
+            k.inert = true;
+            return k;
+        });
+        track.prepend(...copy());
+        track.append(...copy());
         const cards = [...track.children];
         const prev = rail.querySelector('.rail-prev');
         const next = rail.querySelector('.rail-next');
+        prev.disabled = false;
         const gap = () => parseFloat(getComputedStyle(track).columnGap) || 16;
         const step = () => cards[0].offsetWidth + gap();
         const centreOn = (i, smooth) => {
-            const c = cards[Math.max(0, Math.min(i, cards.length - 1))];
+            const c = cards[i];
             track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+        };
+        const current = () => {
+            const mid = track.scrollLeft + track.clientWidth / 2;
+            let best = 0, bestD = Infinity;
+            cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+            return best;
         };
         const focus = () => {
             const tr = track.getBoundingClientRect();
@@ -156,16 +175,31 @@
                 c.style.setProperty('--o', (1 - 0.4 * Math.min(d, 1)).toFixed(3));
                 c.classList.toggle('is-center', d < 0.5);
             });
-            prev.disabled = track.scrollLeft <= 4;
-            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
         };
-        let raf = 0;
-        track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(focus); }, { passive: true });
-        prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-        next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
-        window.addEventListener('resize', () => { centreOn(1, false); focus(); });
-        centreOn(1, false);
+        /* once scrolling settles in a copy, jump to the same card in the middle set */
+        const wrap = () => {
+            const i = current();
+            if (i < n || i >= 2 * n) centreOn(i < n ? i + n : i - n, false);
+        };
+        let raf = 0, settle = 0;
+        track.addEventListener('scroll', () => {
+            cancelAnimationFrame(raf); raf = requestAnimationFrame(focus);
+            clearTimeout(settle); settle = setTimeout(wrap, 140);
+        }, { passive: true });
+        const move = (dir) => centreOn(Math.max(0, Math.min(current() + dir, cards.length - 1)), true);
+        prev.addEventListener('click', () => move(-1));
+        next.addEventListener('click', () => move(1));
+        window.addEventListener('resize', () => { centreOn(n + 1, false); focus(); });
+        centreOn(n + 1, false);
         focus();
+
+        if (!reduce) {
+            let paused = false, visible = false;
+            ['mouseenter', 'focusin', 'touchstart'].forEach((e) => rail.addEventListener(e, () => { paused = true; }, { passive: true }));
+            ['mouseleave', 'focusout', 'touchend'].forEach((e) => rail.addEventListener(e, () => { paused = false; }, { passive: true }));
+            new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.4 }).observe(track);
+            setInterval(() => { if (!paused && visible && !document.hidden) move(1); }, 3200);
+        }
     });
 
     /* ----- Reveal on scroll, staggered within a group ----- */
