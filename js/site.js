@@ -124,7 +124,7 @@
         /* U joins: the bowl deepens as a section's bottom edge rises up the screen */
         bends.forEach((el) => {
             const b = el.getBoundingClientRect().bottom;
-            el.style.setProperty('--bend', (0.35 + 0.65 * clamp01((vh - b) / (vh * 0.5))).toFixed(3));
+            el.style.setProperty('--bend', (0.45 + 0.55 * clamp01((vh - b) / (vh * 0.5))).toFixed(3));
         });
         /* Doctor cut-out floats up a little slower than the page */
         if (floater) {
@@ -139,7 +139,6 @@
             const eased = 1 - Math.pow(1 - enter, 3);
             rise.style.setProperty('--rise', ((1 - eased) * 140).toFixed(1) + 'px');
             rise.style.setProperty('--clip', ((1 - eased) * 5).toFixed(2) + '%');
-            rise.style.setProperty('--frame-r', ((1 - eased) * 40).toFixed(1) + 'px');
             const centre = (r.top + r.height / 2 - vh / 2) / vh;
             const drift = Math.min(Math.max(centre, -1), 1);
             rise.style.setProperty('--para', (drift * 9).toFixed(2) + '%');
