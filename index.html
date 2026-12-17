@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/tokens.css?v=28">
-    <link rel="stylesheet" href="css/style.css?v=28">
+    <link rel="stylesheet" href="css/tokens.css?v=33">
+    <link rel="stylesheet" href="css/style.css?v=33">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="js/site.js?v=28" defer></script>
+    <script src="js/site.js?v=33" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,8 +58,7 @@
         <nav id="navigation" aria-label="Main navigation">
             <div class="nav-links">
                 <a href="#problems">Problems I treat</a>
-                <a href="#visit">Your visit</a>
-                <a href="#doctor">About the doctor</a>
+                                <a href="#doctor">About the doctor</a>
                 <a href="#locations">Locations</a>
                 <a href="#faqs">Questions</a>
             </div>
@@ -122,7 +121,6 @@
                 <p>Many people feel shy about these problems. You don't need to. Find the one that sounds like you.</p>
                 <div class="head-cta">
                     <a class="button button-pop" href="contact.php#appointments"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a check-up</a>
-                    <span>Only a doctor can tell for sure. A short check-up gives you the answer.</span>
                 </div>
             </div>
         </div>
@@ -177,20 +175,14 @@
     </section>
 
     <!-- 4. Keyhole and robotic surgery -->
-    <section class="section keyhole u" aria-labelledby="keyhole-title">
-        <div class="wrap">
-            <div class="section-head" data-reveal>
+    <section class="keyhole" aria-labelledby="keyhole-title">
+        <img class="keyhole-bg" src="assets/robot.webp" alt="" width="1800" height="1005" loading="lazy" data-parallax>
+        <div class="wrap keyhole-inner">
+            <div class="keyhole-head">
                 <h2 id="keyhole-title">Small cuts, not one big cut</h2>
-                <p>Dr. Ahuja is trained in keyhole surgery (laparoscopic surgery) and robotic-assisted surgery. He will tell you which way is best for you.</p>
+                <p data-reveal>Dr. Ahuja is trained in keyhole surgery (laparoscopic surgery) and robotic-assisted surgery. He will tell you which way is best for you.</p>
+                <a class="button button-light" href="contact.php#appointments" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a consultation</a>
             </div>
-            <figure class="keyhole-photo" data-grow>
-                <img src="assets/robot.webp" alt="A surgeon controls robot arms from a console during an operation" width="1800" height="1005" loading="lazy">
-            </figure>
-            <ul class="keyhole-points">
-                <li data-reveal><svg class="ic ic-pop" aria-hidden="true"><use href="#i-camera"/></svg>A tiny camera goes in through a small cut.</li>
-                <li data-reveal><svg class="ic ic-plum" aria-hidden="true"><use href="#i-screen"/></svg>The doctor watches a screen and uses thin tools.</li>
-                <li data-reveal><svg class="ic ic-rose" aria-hidden="true"><use href="#i-cut"/></svg>Small cuts usually leave small scars.</li>
-            </ul>
         </div>
     </section>
 
@@ -217,26 +209,6 @@
         </div>
     </section>
 
-    <!-- 6. Your visit -->
-    <section id="visit" class="visit" aria-labelledby="visit-title">
-        <div class="visit-frame" data-rise>
-            <img class="visit-bg" src="assets/consult.webp" alt="A husband and wife talk with a doctor across a desk" width="1800" height="1344" loading="lazy">
-            <div class="visit-overlay">
-                <div class="wrap visit-top">
-                    <h2 id="visit-title">What happens when you visit</h2>
-                    <p>From your first call to choosing your treatment, this is what to expect.</p>
-                </div>
-                <div class="wrap">
-                    <ol class="visit-steps visit-panel">
-                            <li><svg class="ic ic-pop" aria-hidden="true"><use href="#i-calendar"/></svg><span class="visit-num">01</span><h3>Book a time</h3><p>Call, WhatsApp or send a request. Tell us your problem and where you want to go.</p></li>
-                            <li><svg class="ic ic-plum" aria-hidden="true"><use href="#i-chat"/></svg><span class="visit-num">02</span><h3>Talk to the doctor</h3><p>Tell Dr. Ahuja what you feel. Your talk is private. You can bring a family member.</p></li>
-                            <li><svg class="ic ic-rose" aria-hidden="true"><use href="#i-checkup"/></svg><span class="visit-num">03</span><h3>Get checked</h3><p>The doctor may examine you. He will tell you if you need any tests or scans.</p></li>
-                            <li><svg class="ic ic-berry" aria-hidden="true"><use href="#i-plan"/></svg><span class="visit-num">04</span><h3>Choose your treatment</h3><p>He explains your choices in simple words. You decide.</p></li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- 7. Getting better -->
 

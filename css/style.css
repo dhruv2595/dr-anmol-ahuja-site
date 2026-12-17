@@ -182,14 +182,8 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
 
 
 /* ---------- 4. Keyhole (soft) ---------- */
-.keyhole { background: var(--soft); }
-.keyhole-photo { overflow: hidden; border-radius: var(--r); aspect-ratio: 16 / 8; background: var(--line); clip-path: inset(var(--inset, 0%) calc(var(--inset, 0%) * 1.4) round var(--r)); }
-.keyhole-photo img { width: 100%; height: 115%; object-fit: cover; transform: translateY(var(--shift, 0%)); }
 
 /* Keyhole: three simple points */
-.keyhole-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2.5rem; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
-.keyhole-points li { display: flex; align-items: center; gap: 1rem; font-weight: 600; font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem); line-height: 1.3; letter-spacing: -.015em; color: var(--deep); }
-.keyhole-points .ic { width: 3.5rem; height: 3.5rem; }
 
 /* ---------- 5. Doctor (white, editorial) ---------- */
 .doctor { background: var(--white); }
@@ -221,40 +215,6 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
 .doctor-info .actions { margin-top: .75rem; }
 
 /* ---------- 6. Visit (white) ---------- */
-/* Visit: full-width photo that rises in from below, parallax inside, text on top */
-.visit { padding-block: 0; overflow: hidden; background: var(--white); }
-.visit-frame {
-    position: relative; overflow: hidden; isolation: isolate;
-    min-height: min(100svh, 60rem);
-    clip-path: inset(0 var(--clip, 0%));
-    transform: translateY(var(--rise, 0px));
-    will-change: transform, clip-path;
-}
-.visit-bg { position: absolute; z-index: -2; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 40%; transform: translateY(var(--para, 0%)) scale(var(--zoom, 1)); will-change: transform; }
-.visit-frame::after {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background:
-        linear-gradient(180deg, rgb(42 11 24 / .78) 0%, rgb(42 11 24 / .5) 26%, rgb(42 11 24 / .08) 52%, rgb(42 11 24 / .1) 72%, rgb(42 11 24 / .45) 100%),
-        linear-gradient(90deg, rgb(42 11 24 / .45) 0%, transparent 55%);
-}
-.visit-overlay { display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: inherit; padding-block: clamp(4rem, 8vw, 6.5rem) clamp(1.5rem, 4vw, 3rem); }
-.visit-top h2 { max-width: 12ch; font-size: clamp(2.6rem, 1.3rem + 4.4vw, 5.5rem); color: var(--white); text-shadow: 0 2px 30px rgb(42 11 24 / .35); }
-.visit-top p { max-width: 30rem; margin-top: 1.25rem; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); color: rgb(255 255 255 / .92); text-shadow: 0 1px 16px rgb(42 11 24 / .5); }
-/* steps sit on a frosted white panel, like the cards elsewhere on the page */
-.visit-panel {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 0; padding: clamp(1.5rem, 3vw, 2.25rem); list-style: none;
-    border-radius: var(--r); background: rgb(255 255 255 / .9);
-    backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
-}
-.visit-panel li { display: flex; flex-direction: column; gap: .45rem; padding-inline: clamp(1rem, 2vw, 1.75rem); }
-.visit-panel li:first-child { padding-left: 0; }
-.visit-panel li:last-child { padding-right: 0; }
-.visit-panel li + li { border-left: 1px solid var(--line); }
-.visit-panel .ic { width: 3rem; height: 3rem; margin-bottom: .6rem; }
-.visit-num { font-weight: 600; font-size: .9rem; letter-spacing: .04em; color: var(--pop); }
-.visit-panel h3 { font-weight: 600; font-size: clamp(1.2rem, 1.05rem + .45vw, 1.45rem); letter-spacing: -.03em; color: var(--deep); }
-.visit-panel p { font-size: 1rem; line-height: 1.5; color: var(--on-surface-variant); }
 
 /* ---------- 7. Getting better ---------- */
 
@@ -359,9 +319,6 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
     .nav-links a { padding: .9rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
     .nav-links a::after { display: none; }
     .cta-inner { grid-template-columns: 1fr; }
-    .visit-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
-    .visit-panel li { padding-inline: 0 1rem; }
-    .visit-panel li + li { border-left: 0; }
     .location-grid { grid-template-columns: 1fr; }
     .contact-row,     .contact-row a + a,         .contact-row a { padding-inline: 0; }
 }
@@ -369,7 +326,6 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
     .wrap { width: min(100% - 2.25rem, var(--wrap)); }
     .hero .actions, .cta .actions { flex-direction: column; width: 100%; }
     .actions .button { width: 100%; }
-    .keyhole-photo { aspect-ratio: 4 / 3; }
         .faq-list details p { padding-right: 0; }
     .head-cta .button { width: 100%; }
 }
@@ -383,14 +339,6 @@ a.symptom:hover::before { opacity: 1; transform: translate(-4%, -6%); }
     .symptom-ic { width: 3.5rem; height: 3.5rem; }
 }
 
-@media (max-width: 600px) {
-    .visit-frame { min-height: 0; }
-    .visit-overlay { gap: 9rem; }
-    .visit-panel { grid-template-columns: 1fr; row-gap: 1.25rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .visit-frame, .visit-bg { transform: none; clip-path: none; }
-}
 
 /* ---------- Flow: smooth U curves between sections ----------
    A section marked .u hangs a soft, bowl-shaped edge into the top of the next section:
@@ -410,7 +358,6 @@ main > :nth-child(10) { z-index: 11; } main > :nth-child(11) { z-index: 10; }
     transform-origin: 50% 0; transform: scaleY(var(--bend, 1));
 }
 .symptoms { --u-bg: var(--white); }
-.keyhole { --u-bg: var(--soft); }
 .faq { --u-bg: var(--white); }
 
 /* ---------- Choreography ---------- */
@@ -443,21 +390,18 @@ main > :nth-child(10) { z-index: 11; } main > :nth-child(11) { z-index: 10; }
 /* ---------- Symptoms: Netflix-style row ---------- */
 .symptoms .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .head-cta { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin-top: 2rem; }
-.head-cta span { font-size: .95rem; color: var(--on-surface-variant); }
-.rail { --pad: calc((100% - min(100% - 3rem, var(--wrap))) / 2); position: relative; }
+.rail { --pad: calc((100% - min(100% - 3rem, var(--wrap))) / 2); --card: clamp(18rem, 30vw, 25rem); position: relative; }
+/* centre-focus row: the card in the middle is full size, its neighbours step back */
 .rail-track {
-    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(17rem, 24vw, 21.5rem); gap: 1rem;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
-    padding: 1.75rem var(--pad) 2.75rem; scrollbar-width: none;
+    display: grid; grid-auto-flow: column; grid-auto-columns: var(--card); gap: 1rem;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 2.5rem calc(50% - var(--card) / 2) 6rem; margin-block: -.5rem -3rem; scrollbar-width: none;
 }
 .rail-track::-webkit-scrollbar { display: none; }
 .rail-track:focus-visible { outline-offset: -6px; }
-.rail-track > * { scroll-snap-align: start; }
-/* the card you point at grows forward, like a Netflix row */
-.rail-track .symptom { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-.rail-track a.symptom:hover, .rail-track a.symptom:focus-visible { transform: scale(1.05); z-index: 2; box-shadow: 0 24px 50px -24px rgb(94 34 61 / .35); }
-.rail-track:has(a.symptom:hover) .symptom:not(:hover) { opacity: .75; }
-.rail-track .symptom { transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .35s; }
+.rail-track > * { scroll-snap-align: center; }
+.rail-track .symptom { scale: var(--s, 1); opacity: var(--o, 1); transition: scale .35s var(--ease), opacity .35s var(--ease), box-shadow .45s var(--ease); }
+.rail-track .symptom.is-center { box-shadow: 0 28px 50px -28px rgb(94 34 61 / .3); }
 /* edge buttons appear when you hover the row */
 .rail-btn {
     position: absolute; z-index: 5; top: 50%; translate: 0 -50%;
@@ -473,7 +417,29 @@ main > :nth-child(10) { z-index: 11; } main > :nth-child(11) { z-index: 10; }
 .rail-btn:hover { background: var(--primary); scale: 1.06; }
 .rail-btn:disabled { opacity: 0 !important; pointer-events: none; }
 @media (hover: none) { .rail-btn { display: none; } }
-@media (max-width: 600px) {
-    .rail { --pad: 1.125rem; }
-    .rail-track { grid-auto-columns: 82%; }
+@media (max-width: 960px) { .rail { --card: clamp(16rem, 46vw, 22rem); } }
+@media (max-width: 600px) { .rail { --card: 74vw; } }
+
+/* ---------- Keyhole: full-bleed photo, title centred on top ----------
+   The white U from the section above dips into the photo; the photo's own
+   bottom edge is cut into the same U and curves down into the doctor section. */
+.keyhole {
+    --u-path: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C82 0 74 10 50 10C26 10 18 0 0 0Z'/%3E%3C/svg%3E");
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; min-height: min(100svh + var(--u), 64rem);
+    padding-block: calc(var(--u) + clamp(4.5rem, 10vw, 8rem));
+    background: var(--deep); color: rgb(255 255 255 / .9);
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--u) + 1px) no-repeat, var(--u-path) bottom / 100% var(--u) no-repeat;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--u) + 1px) no-repeat, var(--u-path) bottom / 100% var(--u) no-repeat;
 }
+.keyhole + * { margin-top: calc(var(--u) * -1); padding-top: calc(var(--u) + clamp(4.5rem, 9vw, 8rem)); }
+.keyhole-bg { position: absolute; z-index: -2; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; object-position: 55% 40%; transform: translateY(var(--para, 0%)) scale(var(--zoom, 1)); will-change: transform; }
+.keyhole::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(84 14 34 / .62); }
+.keyhole-inner { display: flex; flex-direction: column; justify-content: center; }
+.keyhole-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-block: auto; }
+.keyhole-head h2 { max-width: 12ch; font-weight: 700; font-size: clamp(3rem, 1.2rem + 7vw, 8rem); line-height: .92; letter-spacing: -.055em; color: var(--white); text-shadow: 0 4px 40px rgb(42 11 24 / .4); }
+.keyhole-head p { max-width: 34rem; margin-top: clamp(1.25rem, 2.5vw, 2rem); font-size: clamp(1.1rem, 1rem + .45vw, 1.35rem); color: rgb(255 255 255 / .92); text-shadow: 0 1px 18px rgb(42 11 24 / .6); }
+.keyhole-head .button { margin-top: 2rem; min-height: 3.6rem; padding-inline: 1.9rem; }
+.ic-soft { color: var(--primary-container); }
+.ic-peach { color: #FFBE9F; }
+@media (prefers-reduced-motion: reduce) { .keyhole-bg { transform: none; } }

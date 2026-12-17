@@ -79,8 +79,7 @@
     }
 
     /* ----- Photo: opens up and drifts on scroll ----- */
-    const photo = document.querySelector('[data-grow]');
-    const rise = document.querySelector('[data-rise]');
+    const parallax = [...document.querySelectorAll('[data-parallax]')];
     const bends = [...document.querySelectorAll('.u')];
     const floater = document.querySelector('[data-float]');
     const root = document.documentElement;
@@ -90,12 +89,13 @@
     const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
     const onScroll = () => {
         const vh = window.innerHeight;
-        if (photo) {
-            const r = photo.getBoundingClientRect();
-            const p = clamp01((vh - r.top) / (vh * 0.9));
-            photo.style.setProperty('--inset', ((1 - p) * 8).toFixed(2) + '%');
-            photo.style.setProperty('--shift', (-p * 10).toFixed(2) + '%');
-        }
+        /* full-bleed photos: drift slower than the page and settle from a slight zoom */
+        parallax.forEach((img) => {
+            const r = img.parentElement.getBoundingClientRect();
+            const centre = (r.top + r.height / 2 - vh / 2) / vh;
+            img.style.setProperty('--para', (Math.min(Math.max(centre, -1), 1) * 8).toFixed(2) + '%');
+            img.style.setProperty('--zoom', (1 + Math.min(Math.abs(centre), 1) * 0.08).toFixed(3));
+        });
         /* reading progress */
         const max = root.scrollHeight - vh;
         root.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
@@ -125,18 +125,6 @@
             const centre = (r.top + r.height / 2 - vh / 2) / vh;
             floater.style.setProperty('--float', (Math.min(Math.max(centre, -1), 1) * 40).toFixed(1) + 'px');
         }
-        /* Visit photo: rises in from below and opens out to full width, image drifts slower than the page */
-        if (rise) {
-            const r = rise.getBoundingClientRect();
-            const enter = clamp01((vh - r.top) / (vh * 0.85));
-            const eased = 1 - Math.pow(1 - enter, 3);
-            rise.style.setProperty('--rise', ((1 - eased) * 140).toFixed(1) + 'px');
-            rise.style.setProperty('--clip', ((1 - eased) * 5).toFixed(2) + '%');
-            const centre = (r.top + r.height / 2 - vh / 2) / vh;
-            const drift = Math.min(Math.max(centre, -1), 1);
-            rise.style.setProperty('--para', (drift * 9).toFixed(2) + '%');
-            rise.style.setProperty('--zoom', (1 + (1 - eased) * 0.08).toFixed(3));
-        }
     };
     if (!reduce) {
         let ticking = false;
@@ -146,21 +134,38 @@
         onScroll();
     }
 
-    /* ----- Symptoms row: edge buttons scroll by a page of cards ----- */
+    /* ----- Symptoms row: centre card is big; buttons move one card ----- */
     document.querySelectorAll('[data-rail]').forEach((rail) => {
         const track = rail.querySelector('.rail-track');
+        const cards = [...track.children];
         const prev = rail.querySelector('.rail-prev');
         const next = rail.querySelector('.rail-next');
-        const sync = () => {
+        const gap = () => parseFloat(getComputedStyle(track).columnGap) || 16;
+        const step = () => cards[0].offsetWidth + gap();
+        const centreOn = (i, smooth) => {
+            const c = cards[Math.max(0, Math.min(i, cards.length - 1))];
+            track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+        };
+        const focus = () => {
+            const tr = track.getBoundingClientRect();
+            const mid = tr.left + tr.width / 2;
+            cards.forEach((c) => {
+                const r = c.getBoundingClientRect();
+                const d = Math.min(Math.abs(r.left + r.width / 2 - mid) / step(), 1.5);
+                c.style.setProperty('--s', (1 - 0.14 * Math.min(d, 1)).toFixed(3));
+                c.style.setProperty('--o', (1 - 0.4 * Math.min(d, 1)).toFixed(3));
+                c.classList.toggle('is-center', d < 0.5);
+            });
             prev.disabled = track.scrollLeft <= 4;
             next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
         };
-        const page = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
-        prev.addEventListener('click', () => page(-1));
-        next.addEventListener('click', () => page(1));
-        track.addEventListener('scroll', sync, { passive: true });
-        window.addEventListener('resize', sync);
-        sync();
+        let raf = 0;
+        track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(focus); }, { passive: true });
+        prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+        next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+        window.addEventListener('resize', () => { centreOn(1, false); focus(); });
+        centreOn(1, false);
+        focus();
     });
 
     /* ----- Reveal on scroll, staggered within a group ----- */
