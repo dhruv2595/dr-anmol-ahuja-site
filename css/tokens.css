@@ -1,0 +1,41 @@
+/* Colour tokens: palette supplied by client (Material 3 style roles) */
+:root {
+  --primary: #5E223D;
+  --on-primary: #FFFFFF;
+  --primary-container: #FFD8E4;
+  --on-primary-container: #3E1428;
+
+  --secondary: #8C4E65;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #FADBE3;
+  --on-secondary-container: #361421;
+
+  --tertiary: #9E5A52;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFE0DA;
+  --on-tertiary-container: #3B1410;
+
+  --surface: #FDF9F7;
+  --on-surface: #24191D;
+  --on-surface-variant: #57444B;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #F7F0F2;
+  --surface-container: #F1E8EB;
+  --surface-container-high: #EBDCE1;
+  --surface-container-highest: #E4D3D9;
+
+  --outline: #836E75;
+  --outline-variant: #D5C3C9;
+
+  /* Deeper red added for the darkest sections */
+  --deep: #2A0B18;
+
+  /* Accent added for call-to-action buttons ("pink pop"); text on it uses --on-primary-container (6.0:1) */
+  --pop: #FF6F9F;
+  --pop-hover: #FF94B7;
+
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+  --error-container: #FFDAD6;
+  --on-error-container: #410002;
+}

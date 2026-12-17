@@ -1,35 +1,17 @@
-# Dr. Anmol Ahuja — Laparoscopic, Bariatric & Colorectal Surgeon
+# Dr. Anmol Ahuja — Laparoscopic & Colorectal Surgeon
+
 Live site: https://dhruv2595.github.io/dr-anmol-ahuja-site/
 
+A static homepage (HTML, CSS and a little JavaScript, no build step) written for patients in plain language.
 
-Website rebuild for a Delhi/Noida/Roorkee surgical practice. Next.js 16 (App
-Router) + TypeScript + Tailwind v4, styled to a clinical-calm design system
-(forest green / sage / mist-blue, serif display type).
+- `index.html` — the page
+- `css/tokens.css` — colour and type tokens
+- `css/style.css` — layout and components
+- `js/site.js` — header, chips and reveal behaviour
+- `assets/` — images
 
-## Getting started
+To preview locally, open `index.html` in a browser, or run `python3 -m http.server` in this folder.
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-```
+Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`, which runs `npm run build` (it only copies the files into `out/`).
 
-```bash
-npm run build    # production build
-npm run lint      # eslint
-```
-
-## Where things live
-
-- **Routes**: `app/` — most condition/procedure pages are one dynamic route
-  (`app/[slug]/page.tsx`) driven by data, not individual files.
-- **Content**: `lib/content/` — typed data files, one per page/cluster. Edit
-  copy here, not in the route files.
-- **Components**: `components/` — shared UI (buttons, nav, cards, CTAs, etc).
-- **Design reference / original scraped content**: `docs/reference/` — inputs
-  used to build the site, kept for audit purposes; not imported by the app.
-
-## Full documentation
-
-See **[docs/HANDOVER.md](docs/HANDOVER.md)** for architecture notes, content
-model, design system decisions, known gaps (e.g. the enquiry form has no
-backend yet), and outstanding polish items.
+The earlier Next.js version of the site is in the git history before this change.
